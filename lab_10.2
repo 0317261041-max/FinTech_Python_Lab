@@ -1,0 +1,24 @@
+portfolio = {"FPT": 2000, "MWG": 3500, "HPG": 10000}
+market_prices = {"FPT": 135000, "MWG": 52000, "HPG": 28500}
+
+total_value = 0
+top_ticker = None
+top_value = -1
+
+# 1,2. Duyệt từng mã trong danh mục để tính tổng giá trị và tìm mã lớn nhất
+for ticker, quantity in portfolio.items():
+    price = market_prices.get(ticker, 0)
+    holding_value = quantity * price
+
+    total_value += holding_value
+
+    if holding_value > top_value:
+        top_value = holding_value
+        top_ticker = ticker
+
+print(f"Tổng giá trị danh mục: {total_value:,} VND")
+
+if top_ticker is not None:
+    weight = (top_value / total_value * 100) if total_value > 0 else 0
+    print(f"Mã chiếm tỷ trọng lớn nhất: {top_ticker}")
+    print(f"Giá trị tương ứng: {top_value:,} VND ({weight:.2f}% danh mục)")
